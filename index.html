@@ -1,0 +1,149 @@
+<!doctype html>
+<!--
+========================================================================
+AI MAINTENANCE NOTE — QUY TẮC TĂNG PHIÊN BẢN (BẮT BUỘC):
+- Mỗi lần chỉnh sửa dự án banner-studio (kể cả khi mở phiên chat mới), LUÔN
+  tăng hằng số APP_VER trong js/core.js thêm +0.01 theo dạng thập phân
+  2 chữ số (ví dụ: v1.04 -> v1.05 -> ... -> v1.09 -> v1.10 -> v2.00)
+  và cập nhật đồng bộ chuỗi cache-bust ?v=... cho CSS/JS trong index.html.
+- Nhãn góc dưới phải (#appVer) sẽ tự cập nhật từ APP_VER để đối chiếu
+  bản Local và GitHub Pages.
+========================================================================
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banner Studio – ảnh bìa sản phẩm</title>
+<link rel="stylesheet" href="css/style.css?v=1.05">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></symbol>
+<symbol id="i-strip" viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M9 14v6M15 14v6M3 6h18M3 10h10"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-land" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/></symbol>
+<symbol id="i-port" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7.5v5M7.5 10h5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.5 19h11a4 4 0 00.7-7.9A5.5 5.5 0 007.4 9.5 3.8 3.8 0 006.5 19z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-ah" viewBox="0 0 24 24"><path d="M12 3v18M6 7h12v4H6zM8 14h8v4H8z"/></symbol>
+<symbol id="i-av" viewBox="0 0 24 24"><path d="M3 12h18M7 6h4v12H7zM14 8h4v8h-4z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-fitzone" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8v8H8z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.8-1.2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+<symbol id="i-sq" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4M20 7H8a4 4 0 00-4 4M8 21l-4-4 4-4M4 17h12a4 4 0 004-4"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11h6M9 15h4"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9zM14 3v6h6M12 12v6M9 15h6"/></symbol>
+</defs></svg>
+
+<div id="app">
+  <header id="top">
+    <div id="topL">
+      <div id="brand">B</div>
+      <div class="tools">
+        <button type="button" class="ib" id="bUndo" data-tip="Hoàn tác (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
+        <button type="button" class="ib" id="bRedo" data-tip="Làm lại (Ctrl+Y)"><svg class="ic"><use href="#i-redo"/></svg></button>
+        <span class="vsep"></span>
+        <button type="button" class="ib" id="bSave" data-tip="Lưu dự án (.json)"><svg class="ic"><use href="#i-save"/></svg></button>
+        <button type="button" class="ib" id="bOpen" data-tip="Mở dự án (.json)"><svg class="ic"><use href="#i-folder"/></svg></button>
+        <button type="button" class="ib" id="bNew" data-tip="Tạo mới / Xóa trắng canvas"><svg class="ic"><use href="#i-new"/></svg></button>
+      </div>
+    </div>
+    <div id="topC">
+      <input id="docname" type="text" value="banner-ten-san-pham" spellcheck="false" aria-label="Tên tập tin">
+      <span class="shape" id="shape" title="Tỉ lệ của ảnh sản phẩm đầu tiên" hidden><svg class="ic"><use id="shapeIc" href="#i-land"/></svg><span id="shapeTx"></span></span>
+    </div>
+    <div id="topR">
+      <button type="button" class="ib" id="bCloud" data-tip="Đồng bộ Cloud (Firebase)"><svg class="ic"><use href="#i-cloud"/></svg><i id="cloudDot" class="cdot"></i></button>
+      <button type="button" class="ib" id="bSafe" data-tip="Hiển thị vùng (sàn che, an toàn, đặt ảnh, lưới tọa độ)"><svg class="ic"><use href="#i-shield"/></svg></button>
+      <button type="button" class="ib" id="bThumb" data-tip="Xem thử thu nhỏ 340px"><svg class="ic"><use href="#i-phone"/></svg></button>
+      <button type="button" class="ib" id="bLoupe" data-tip="Kính lúp phóng to (K · có lưu ảnh)"><svg class="ic"><use href="#i-zoom"/></svg></button>
+      <span class="vsep"></span>
+      <button type="button" class="ib" id="bCopyImg" data-tip="Chép ảnh PNG vào Clipboard"><svg class="ic"><use href="#i-clip"/></svg></button>
+      <button type="button" class="btn primary" id="bPng"><svg class="ic"><use href="#i-download"/></svg>Xuất PNG</button>
+    </div>
+  </header>
+
+  <aside id="left" class="panel">
+    <div class="tabs" id="ltabs">
+      <button type="button" data-t="blocks" class="on">Khối</button><button type="button" data-t="layers">Lớp</button>
+    </div>
+    <div class="pbody" id="lbody"></div>
+  </aside>
+
+  <main id="canvasWrap">
+    <div id="scroller"><div id="stageBox"><div id="stage">
+      <svg id="doc" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000" width="1000" height="1000">
+        <defs><style id="fontStyle"></style><g id="gFilters"></g></defs>
+        <rect id="bgRect" width="1000" height="1000" fill="#ffffff"/>
+        <g id="gImgBelow"></g><g id="gImgAbove"></g><g id="gBadges"></g><g id="gTexts"></g><g id="gLoupe"></g>
+      </svg>
+      <svg id="safe" viewBox="0 0 1000 1000"></svg>
+      <svg id="guides" viewBox="0 0 1000 1000"></svg>
+      <div id="empty"><div><b>Kéo ảnh sản phẩm vào đây</b>hoặc bấm <b>Ảnh sản phẩm</b> ở cột trái (có thể dán ảnh bằng Ctrl+V)</div></div>
+      <div id="hit"></div>
+      <div id="selbox"><i class="h" data-h="nw"></i><i class="h" data-h="n"></i><i class="h" data-h="ne"></i><i class="h" data-h="e"></i><i class="h" data-h="se"></i><i class="h" data-h="s"></i><i class="h" data-h="sw"></i><i class="h" data-h="w"></i></div>
+    </div></div></div>
+    <div id="zoombar">
+      <div class="grp"><span class="info">Doc 1000 × 1000 px</span></div>
+      <div id="legend" title="Bấm để mở tùy chỉnh Hiển thị vùng"></div>
+      <div class="grp">
+        <button type="button" class="ib" id="zOut" data-tip="Thu nhỏ"><svg class="ic"><path d="M5 12h14"/></svg></button>
+        <span id="zoomv">Vừa</span>
+        <button type="button" class="ib" id="zIn" data-tip="Phóng to"><svg class="ic"><use href="#i-plus"/></svg></button>
+        <button type="button" class="ib" id="zFit" data-tip="Vừa khung"><svg class="ic"><use href="#i-fit"/></svg></button>
+      </div>
+    </div>
+  </main>
+
+  <aside id="right" class="panel">
+    <div class="tabs" id="rtabs">
+      <button type="button" data-t="sel" class="on">Mục chọn</button><button type="button" data-t="doc">Doc<i id="docDot" class="cdot"></i></button>
+    </div>
+    <div class="pbody" id="rbody"></div>
+    <div id="rfoot"><span id="appVer" title="Phiên bản hiện tại (tăng +0.01 sau mỗi lần sửa để đối chiếu Local và GitHub Pages)"></span></div>
+  </aside>
+</div>
+
+<div id="toast"><span id="toastTx"></span><button type="button" id="toastBtn" style="display:none"></button></div>
+<div id="modal"><div class="card"><header><h3>Xem thử ảnh thu nhỏ (như trong danh sách sản phẩm)</h3><button type="button" class="ib" id="mClose"><svg class="ic"><use href="#i-x"/></svg></button></header><div class="imgs" id="mImgs"></div><p class="hint">Ảnh được thu còn ~340px rồi nén JPEG chất lượng thấp, giống cách sàn hiển thị trong kết quả tìm kiếm. Nếu dòng chữ nhỏ nhất đọc không nổi ở đây thì nên tăng cỡ chữ.</p></div></div>
+<div id="cmodal"><div class="card"><h3 id="cmTitle"></h3><p class="csub" id="cmSub"></p><div class="cbox" id="cmBox"></div><footer><button type="button" class="btn sm ghost" id="cmCancel">Hủy</button><button type="button" class="btn sm primary" id="cmOk">Đồng ý</button></footer></div></div>
+<input type="file" id="fileImg" accept="image/*" multiple hidden>
+<input type="file" id="fileRep" accept="image/*" hidden>
+<input type="file" id="fileProj" accept=".json,application/json" hidden>
+<input type="file" id="fileCfg" accept=".json,application/json" hidden>
+<input type="file" id="fileBgLib" accept="image/*" multiple hidden>
+
+<script src="js/font-data.js?v=1.05"></script>
+<script src="js/core.js?v=1.05"></script>
+<script src="js/badges.js?v=1.05"></script>
+<script src="js/canvas.js?v=1.05"></script>
+<script src="js/cloud.js?v=1.05"></script>
+<script src="js/bg-lib.js?v=1.05"></script>
+<script src="js/ui.js?v=1.05"></script>
+</body>
+</html>
