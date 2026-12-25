@@ -7,7 +7,7 @@
 ## 1. Tổng quan & Môi trường chạy
 
 - **Tên dự án:** Banner Studio (`banner-studio`)
-- **Phiên bản hiện tại:** `v1.08` (đồng bộ giữa `APP_VER` trong `js/core.js` và chuỗi `?v=1.08` trong `index.html`)
+- **Phiên bản hiện tại:** `v1.09` (đồng bộ giữa `APP_VER` trong `js/core.js` và chuỗi `?v=1.09` trong `index.html`)
 - **Mục đích:** Công cụ web tạo ảnh bìa sản phẩm TMĐT khung `1000 × 1000 px` (Shopee / TikTok Shop / Lazada) cho decal PVC dán tường (`DECAL DÁN TƯỜNG · CÓ KEO SẴN`), hỗ trợ thư viện nền 1 chạm (IndexedDB), 8 mẫu Badge độc lập, vùng an toàn & lưới tọa độ, kính lúp phóng to, xem thử 340px và đồng bộ Cloud thủ công qua Firebase REST (người dùng tự nhập API Key & Project ID, lưu cục bộ trong `localStorage`).
 - **Môi trường vận hành:** Web tĩnh thuần HTML/CSS/JS (không Node.js, không bundler, không `type="module"`), chạy trực tiếp cả qua `file://` trên Arch Linux lẫn GitHub Pages (`~/Public/github/banner-studio`).
 - **Thứ tự nạp script (bắt buộc giữ nguyên trong `index.html`):**
@@ -26,7 +26,7 @@
 
 | File | Key Symbols | Responsibility |
 |---|---|---|
-| `index.html` | `#app`, `#top`, `#docname`, `#bResetName`, `#doc`, `#safe`, `#guides`, `#selbox`, `#modal`, `#cmodal`, `#toast`, `#appVer`, SVG `<symbol id="i-*">` | Khung DOM 3 cột cố định, kho 37 biểu tượng SVG, canvas `1000×1000`, các modal/toast, input file ẩn và nạp CSS/JS theo đúng thứ tự với `?v=1.08`. |
+| `index.html` | `#app`, `#top`, `#docname`, `#bResetName`, `#doc`, `#safe`, `#guides`, `#selbox`, `#modal`, `#cmodal`, `#toast`, `#appVer`, SVG `<symbol id="i-*">` | Khung DOM 3 cột cố định, kho 37 biểu tượng SVG, canvas `1000×1000`, các modal/toast, input file ẩn và nạp CSS/JS theo đúng thứ tự với `?v=1.09`. |
 | `css/style.css` | `:root`, `.tiles.cols3`, `.bgl-hd`, `.bgbar`, `.bgitem.on`, `.bgchk`, `.bgmeta`, `.btiles`, `.tpllist`, `.cdot`, `.cloudbg`, `.cloudacc`, `.cloudacc-tg`, `#stage`, `#selbox`, `#toast`, `#cmodal` | Toàn bộ giao diện, bảng biến màu, lưới 3 cột, kiểu nút khóa/mở khóa thư viện nền, dấu tick nền đang chọn, chấm trạng thái Cloud và modal xác nhận. |
 | `js/font-data.js` | `FONT_B64`, `FONT_RANGE` | Dữ liệu font `Roboto Condensed ExtraBold` (WOFF base64 chia 3 dải `latin`, `viet`, `ext`, ~50 KB) phục vụ nhúng thẳng vào SVG để xuất PNG không lỗi font. |
 | `js/core.js` | `APP_VER`, `$`, `$$`, `h`, `ico`, `ibtn`, `FONT_CSS`, `STORE`, `FONTS`, `defaultSafeCfg`, `newState`, `S`, `sel`, `commit`, `undo`, `redo`, `persist`, `loadPrefs`, `getPhotoZones`, `savePhotoZoneFromImg`, `resetPhotoZone`, `activeZoneBox`, `fitItem`, `fitCanvas`, `prepareImageFile`, `addImageFiles`, `replaceImageFile`, `resetCanvas`, `dupSel`, `delSel`, `moveZ`, `toast`, `numF`, `txtF`, `rangeF`, `switchF`, `colorF`, `segF`, `selF`, `sec` | Hằng phiên bản, tiện ích DOM/SVG, nạp `@font-face` từ `FONT_B64`, trạng thái chính `S`, lịch sử Undo/Redo 60 bước, lưu/nạp `localStorage`, vùng đặt ảnh thủ công (Ngang/Dọc), tối ưu ảnh `2200px`, thao tác đối tượng chung và bộ dựng ô nhập cho cột phải. |
@@ -102,7 +102,7 @@
 |---|---|
 | `Ctrl+Z` / `Ctrl+Y` (hoặc `Ctrl+Shift+Z`) | Hoàn tác / Làm lại |
 | `Ctrl+D` | Nhân đôi đối tượng đang chọn |
-| `Ctrl+V` | Dán ảnh trực tiếp từ Clipboard (khi đang chọn **Ảnh nền**, tự động thay thẳng ảnh nền mới và giữ vai trò nền `1000×1000`) |
+| `Ctrl+V` | Dán ảnh trực tiếp từ Clipboard: khi đang chọn **bất kỳ lớp ảnh nào** (Ảnh sản phẩm / Ảnh nền / Logo) sẽ thay trực tiếp ảnh đó giữ nguyên khung/vai trò; khi không chọn ảnh (đang chọn Badge, Chữ hoặc nhấn `Esc` bỏ chọn) sẽ dán thêm ảnh mới ở tầng ảnh cao nhất |
 | `Delete` / `Backspace` | Xóa đối tượng đang chọn (hoặc tắt Kính lúp) |
 | `Mũi tên` / `Shift + Mũi tên` | Dịch chuyển đối tượng `1 px` / `10 px` |
 | `Alt + Kéo` | Tạm tắt bắt dính đường gióng nam châm |
@@ -116,6 +116,7 @@
 
 ## 6. Changelog rút gọn
 
+- **`v1.09`:** Mở rộng `Ctrl+V` cho toàn bộ lớp ảnh đang chọn: khi đang chọn ảnh sản phẩm (hoặc logo/ảnh nền), nhấn `Ctrl+V` sẽ thay trực tiếp ảnh đó tương đương nút *Thay ảnh mới (giữ khung)*; khi chọn đối tượng không phải ảnh (Badge, Chữ...) hoặc nhấn `Esc` bỏ chọn, `Ctrl+V` vẫn dán thêm ảnh mới lên tầng ảnh cao nhất.
 - **`v1.08`:** Hỗ trợ nhấn `Ctrl+V` thay trực tiếp ảnh nền mới khi đang chọn đối tượng là Ảnh nền (`isBg === true`), tự gỡ `bgLibId` cũ và giữ nguyên khung `1000×1000`; đổi tên tập tin mặc định sang tiếng Anh `banner-cover` và bổ sung nút khôi phục tên mặc định (`#bResetName`) ngay cạnh ô nhập tên.
 - **`v1.07`:** Sửa lỗi tràn ngang cột phải ở lưới `BADGE DECAL (4 NGANG · 4 ĐỨNG)` bằng `minmax(0,1fr)` + `min-width:0` cho toàn bộ lưới hai bên, cân đều lề trái/phải `.pbody`, tinh gọn kích thước thẻ Badge và tô nhấn nhẹ nhãn `Đứng` (`.btag.v`).
 - **`v1.06`:** Tối ưu bộ Badge decal thành đúng 8 mẫu (4 ngang: *Thanh đôi #1*, *Thanh mảnh #2*, *Viên thuốc #1*, *Góc thẻ kép #2* + 4 đứng: *Thẻ đứng #1*, *Thẻ đứng #2*, *Cột đứng mảnh*, *Tem tròn #1*; gỡ *Ruy-băng góc*, *Viền đôi #1*, *Góc 2 tầng #1* khỏi lưới chọn nhưng giữ tương thích ngược `.json` cũ). Chuyển `Hiển thị vùng` sang cơ chế "thấy gì xuất nấy" (bỏ công tắc phụ `exp`; khi bật Hiển thị vùng, Chép/Xuất PNG tự vẽ kèm đúng các lớp vùng & lưới đang bật).

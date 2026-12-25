@@ -36,7 +36,7 @@ function inspSel(){const it=selItem();
         hasCustomZ?h('button',{class:'btn sm danger',title:`Đưa vùng đặt ảnh ${oLbl} về mặc định gốc`,onclick:()=>resetPhotoZone(oCur)},'Về gốc'):null):null,
       h('div',{style:'height:6px'}),h('button',{class:'btn sm ghost full',onclick:()=>{fitCanvas(it);commit();renderAll()}},ico('fit'),it.logo?'Khớp khung canvas':it.isBg?'Khớp khung canvas (đang làm nền)':'Khớp khung canvas (đặt làm nền)'),
       h('div',{style:'height:6px'}),h('button',{class:'btn sm ghost full',onclick:()=>startReplaceImg(it.id)},ico('swap'),it.logo?'Đổi ảnh logo này':it.isBg?'Đổi ảnh nền mới':'Thay ảnh mới (giữ khung)'),
-      it.isBg?h('p',{class:'hint',style:'margin-top:8px'},'Ảnh này đang ở vai trò Ảnh nền (không đếm vào ảnh sản phẩm). Khi đang chọn ảnh nền, nhấn Ctrl+V để dán thay ảnh nền mới ngay.'):null);
+      h('p',{class:'hint',style:'margin-top:8px'},it.isBg?'Ảnh này đang ở vai trò Ảnh nền (không đếm vào ảnh sản phẩm). Đang chọn ảnh này: nhấn Ctrl+V để dán thay ảnh nền mới ngay (Esc nếu muốn dán thêm ảnh mới).':it.logo?'Đang chọn logo: nhấn Ctrl+V để dán đổi ảnh logo này (Esc nếu muốn dán thêm ảnh mới).':'Đang chọn ảnh này: nhấn Ctrl+V để dán thay ảnh mới giữ nguyên khung (nhấn Esc trước nếu muốn dán thêm ảnh mới ở tầng trên cùng).'));
     const shadow=sec('Đổ bóng',switchF('Bật đổ bóng',()=>it.sh.on,v=>it.sh.on=v,()=>renderRight()),
       it.sh.on?h('div',{class:'stack',style:'margin-top:10px'},rangeF('Độ mờ',()=>it.sh.blur,v=>it.sh.blur=v,0,30,1,'px'),rangeF('Khoảng lệch',()=>it.sh.off,v=>it.sh.off=v,0,30,1,'px'),rangeF('Độ đậm',()=>it.sh.op,v=>it.sh.op=v,0,100,1,'%')):null);
     return[hd,aligned,shadow]}
@@ -391,8 +391,8 @@ document.addEventListener('paste',e=>{if(['INPUT','TEXTAREA'].includes(document.
   const imgs=raw.filter(f=>f&&f.type&&f.type.startsWith('image/'));
   if(!imgs.length)return;
   const cur=(sel&&sel.t==='img')?selItem():null;
-  if(cur&&cur.isBg){e.preventDefault();replaceImageFile(imgs[0],cur.id)}
-  else addImageFiles(imgs);
+  if(cur){e.preventDefault();replaceImageFile(imgs[0],cur.id)}
+  else{e.preventDefault();addImageFiles(imgs)}
 });
 
 /* ---------- bố cục: thu phóng ---------- */

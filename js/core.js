@@ -5,7 +5,7 @@
    theo định dạng thập phân 2 chữ số (v1.04 -> v1.05 -> ... -> v1.10)
    và đồng bộ chuỗi ?v=... trong index.html.
    ===================================================================== */
-const APP_VER='v1.08';
+const APP_VER='v1.09';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const SVGNS='http://www.w3.org/2000/svg', XL='http://www.w3.org/1999/xlink';
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -196,16 +196,17 @@ async function replaceImageFile(f,targetId){if(!f||!f.type.startsWith('image/'))
   try{
     const d=await prepareImageFile(f,!!it.logo);
     const newId=uid(), nw=d.nw, nh=d.nh;
-    STORE.set(newId,{src:d.src,nw,nh,name:f.name});
+    const fn=f.name||'image.png';
+    STORE.set(newId,{src:d.src,nw,nh,name:fn});
     const ow=it.w, oh=it.h, cx=it.x+ow/2, cy=it.y+oh/2, wasBg=!!it.isBg||(!it.logo&&ow>=998&&oh>=998);
     const isMain=!it.logo&&!wasBg&&photos()[0]?.id===it.id;
-    it.id=newId; if(!it.logo)it.name=f.name.replace(/\.[^.]+$/,'');
+    it.id=newId; if(!it.logo)it.name=fn.replace(/\.[^.]+$/,'')||'image';
     if(it.logo){it.h=r(it.w*nh/nw,1)}
     else if(wasBg){delete it.bgLibId;fitCanvas(it)}
     else{const sc=Math.min(ow/nw,oh/nh);it.w=r(nw*sc,1);it.h=r(nh*sc,1);it.x=r(cx-it.w/2,1);it.y=r(cy-it.h/2,1)}
-    if(isMain){ensureSafeCfg();S.safeCfg.orient=nh>nw?'port':'land';autoName(f.name)}
+    if(isMain){ensureSafeCfg();S.safeCfg.orient=nh>nw?'port':'land';autoName(fn)}
     commit();renderAll();select({t:'img',id:newId},true);
-    toast(wasBg?(d.optimized?`Đã đổi ảnh nền mới (tối ưu ${nw}×${nh} px · ~${d.kb} KB).`:'Đã đổi ảnh nền mới.'):(d.optimized?`Đã thay ảnh mới (tối ưu ${nw}×${nh} px · ~${d.kb} KB, giữ nguyên khung).`:'Đã thay ảnh mới (giữ nguyên khung bìa).'));
+    toast(it.logo?'Đã đổi ảnh logo mới.':wasBg?(d.optimized?`Đã đổi ảnh nền mới (tối ưu ${nw}×${nh} px · ~${d.kb} KB).`:'Đã đổi ảnh nền mới.'):(d.optimized?`Đã thay ảnh mới (tối ưu ${nw}×${nh} px · ~${d.kb} KB, giữ nguyên khung).`:'Đã thay ảnh mới (giữ nguyên khung bìa).'));
   }catch(err){toast(err?.message==='decode'?'Tập tin ảnh bị lỗi hoặc không hợp lệ: '+f.name:'Không đọc được tập tin ảnh: '+f.name)}
 }
 function resetCanvas(){
