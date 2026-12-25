@@ -5,7 +5,7 @@
    theo định dạng thập phân 2 chữ số (v1.04 -> v1.05 -> ... -> v1.10)
    và đồng bộ chuỗi ?v=... trong index.html.
    ===================================================================== */
-const APP_VER='v1.06';
+const APP_VER='v1.07';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const SVGNS='http://www.w3.org/2000/svg', XL='http://www.w3.org/1999/xlink';
 const uid=()=>Math.random().toString(36).slice(2,9);

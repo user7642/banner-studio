@@ -208,7 +208,7 @@ function renderLeft(){$$('#ltabs button').forEach(b=>b.classList.toggle('on',b.d
 function tile(ic,label,fn,drag,cls=''){return h('button',{class:'tile '+cls,type:'button',onclick:fn,...(drag?{draggable:'true',ondragstart:e=>{e.dataTransfer.setData('text/x-block',drag);e.dataTransfer.effectAllowed='copy'}}:{})},ico(ic),label)}
 function badgeTile(st){const saved=getBadgeDef(st.key), d=saved||st.def;return h('button',{class:'btile'+(saved?' saved':''),type:'button',title:`${st.name} (${st.tag})${saved?' · Đã lưu vị trí & cỡ riêng':''} — bấm đặt độc lập hoặc kéo thả`,
   onclick:()=>insertBadge(st.key),draggable:'true',ondragstart:e=>{e.dataTransfer.setData('text/x-block','bdg:'+st.key);e.dataTransfer.effectAllowed='copy'}},
-  h('div',{class:'btop'},h('span',{class:'bnm'},st.name),h('span',{class:'btag'},st.tag)),
+  h('div',{class:'btop'},h('span',{class:'bnm'},st.name),h('span',{class:'btag'+(st.tag==='Đứng'?' v':'')},st.tag)),
   h('div',{class:'bprev'},h('i',{style:'background:'+d.bg1+';flex:2'}),h('i',{style:'background:'+d.bg2}),h('i',{style:'background:'+d.c2})))}
 function logoTile(){
   const b=tile('image','Logo TVD-Store',()=>insertBlock('logo'),'logo');

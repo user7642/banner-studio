@@ -7,7 +7,7 @@
 ## 1. Tổng quan & Môi trường chạy
 
 - **Tên dự án:** Banner Studio (`banner-studio`)
-- **Phiên bản hiện tại:** `v1.06` (đồng bộ giữa `APP_VER` trong `js/core.js` và chuỗi `?v=1.06` trong `index.html`)
+- **Phiên bản hiện tại:** `v1.07` (đồng bộ giữa `APP_VER` trong `js/core.js` và chuỗi `?v=1.07` trong `index.html`)
 - **Mục đích:** Công cụ web tạo ảnh bìa sản phẩm TMĐT khung `1000 × 1000 px` (Shopee / TikTok Shop / Lazada) cho decal PVC dán tường (`DECAL DÁN TƯỜNG · CÓ KEO SẴN`), hỗ trợ thư viện nền 1 chạm (IndexedDB), 8 mẫu Badge độc lập, vùng an toàn & lưới tọa độ, kính lúp phóng to, xem thử 340px và đồng bộ Cloud thủ công qua Firebase REST (người dùng tự nhập API Key & Project ID, lưu cục bộ trong `localStorage`).
 - **Môi trường vận hành:** Web tĩnh thuần HTML/CSS/JS (không Node.js, không bundler, không `type="module"`), chạy trực tiếp cả qua `file://` trên Arch Linux lẫn GitHub Pages (`~/Public/github/banner-studio`).
 - **Thứ tự nạp script (bắt buộc giữ nguyên trong `index.html`):**
@@ -26,7 +26,7 @@
 
 | File | Key Symbols | Responsibility |
 |---|---|---|
-| `index.html` | `#app`, `#top`, `#doc`, `#safe`, `#guides`, `#selbox`, `#modal`, `#cmodal`, `#toast`, `#appVer`, SVG `<symbol id="i-*">` | Khung DOM 3 cột cố định, kho 37 biểu tượng SVG, canvas `1000×1000`, các modal/toast, input file ẩn và nạp CSS/JS theo đúng thứ tự với `?v=1.06`. |
+| `index.html` | `#app`, `#top`, `#doc`, `#safe`, `#guides`, `#selbox`, `#modal`, `#cmodal`, `#toast`, `#appVer`, SVG `<symbol id="i-*">` | Khung DOM 3 cột cố định, kho 37 biểu tượng SVG, canvas `1000×1000`, các modal/toast, input file ẩn và nạp CSS/JS theo đúng thứ tự với `?v=1.07`. |
 | `css/style.css` | `:root`, `.tiles.cols3`, `.bgl-hd`, `.bgbar`, `.bgitem.on`, `.bgchk`, `.bgmeta`, `.btiles`, `.tpllist`, `.cdot`, `.cloudbg`, `.cloudacc`, `.cloudacc-tg`, `#stage`, `#selbox`, `#toast`, `#cmodal` | Toàn bộ giao diện, bảng biến màu, lưới 3 cột, kiểu nút khóa/mở khóa thư viện nền, dấu tick nền đang chọn, chấm trạng thái Cloud và modal xác nhận. |
 | `js/font-data.js` | `FONT_B64`, `FONT_RANGE` | Dữ liệu font `Roboto Condensed ExtraBold` (WOFF base64 chia 3 dải `latin`, `viet`, `ext`, ~50 KB) phục vụ nhúng thẳng vào SVG để xuất PNG không lỗi font. |
 | `js/core.js` | `APP_VER`, `$`, `$$`, `h`, `ico`, `ibtn`, `FONT_CSS`, `STORE`, `FONTS`, `defaultSafeCfg`, `newState`, `S`, `sel`, `commit`, `undo`, `redo`, `persist`, `loadPrefs`, `getPhotoZones`, `savePhotoZoneFromImg`, `resetPhotoZone`, `activeZoneBox`, `fitItem`, `fitCanvas`, `prepareImageFile`, `addImageFiles`, `replaceImageFile`, `resetCanvas`, `dupSel`, `delSel`, `moveZ`, `toast`, `numF`, `txtF`, `rangeF`, `switchF`, `colorF`, `segF`, `selF`, `sec` | Hằng phiên bản, tiện ích DOM/SVG, nạp `@font-face` từ `FONT_B64`, trạng thái chính `S`, lịch sử Undo/Redo 60 bước, lưu/nạp `localStorage`, vùng đặt ảnh thủ công (Ngang/Dọc), tối ưu ảnh `2200px`, thao tác đối tượng chung và bộ dựng ô nhập cho cột phải. |
@@ -116,6 +116,7 @@
 
 ## 6. Changelog rút gọn
 
+- **`v1.07`:** Sửa lỗi tràn ngang cột phải ở lưới `BADGE DECAL (4 NGANG · 4 ĐỨNG)` bằng `minmax(0,1fr)` + `min-width:0` cho toàn bộ lưới hai bên, cân đều lề trái/phải `.pbody`, tinh gọn kích thước thẻ Badge và tô nhấn nhẹ nhãn `Đứng` (`.btag.v`).
 - **`v1.06`:** Tối ưu bộ Badge decal thành đúng 8 mẫu (4 ngang: *Thanh đôi #1*, *Thanh mảnh #2*, *Viên thuốc #1*, *Góc thẻ kép #2* + 4 đứng: *Thẻ đứng #1*, *Thẻ đứng #2*, *Cột đứng mảnh*, *Tem tròn #1*; gỡ *Ruy-băng góc*, *Viền đôi #1*, *Góc 2 tầng #1* khỏi lưới chọn nhưng giữ tương thích ngược `.json` cũ). Chuyển `Hiển thị vùng` sang cơ chế "thấy gì xuất nấy" (bỏ công tắc phụ `exp`; khi bật Hiển thị vùng, Chép/Xuất PNG tự vẽ kèm đúng các lớp vùng & lưới đang bật).
 - **`v1.05`:** Gỡ hoàn toàn `API Key` và `Project ID` nhúng cứng khỏi mã nguồn để sạch cảnh báo GitHub Secret Scanning; chuyển sang 4 ô nhập `API Key`, `Project ID`, `Email`, `Mật khẩu` (lưu cục bộ `localStorage` tại `bannerStudio.cloudCfg1`) với ngăn `▾ Tài khoản` thu gọn khi đã đăng nhập.
 - **`v1.04`:** Tách kiến trúc từ đơn tệp `banner-tool.html` sang repo độc lập `banner-studio` (`index.html`, `css/style.css`, 7 module JS trong `js/`), tách riêng hoàn toàn chuỗi font base64 `js/font-data.js` (~50,6 KB) vào `Ignored Paths`, đồng bộ cache-bust `?v=1.04` và bổ sung đủ hồ sơ dự án (`SPEC.md`, `install.md`, `tree.txt`).

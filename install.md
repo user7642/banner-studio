@@ -41,7 +41,7 @@ sudo pacman -S --needed git unzip
 ### 4.1. Giải nén tạo thư mục repo cục bộ
 ```fish
 mkdir -p ~/Public/github/banner-studio
-unzip -o ~/Downloads/banner-studio-v1.06.zip -d ~/Public/github/banner-studio
+unzip -o ~/Downloads/banner-studio-v1.07.zip -d ~/Public/github/banner-studio
 ```
 
 ### 4.2. Khởi tạo Git & đẩy lên GitHub Pages (lần đầu)
@@ -52,7 +52,7 @@ unzip -o ~/Downloads/banner-studio-v1.06.zip -d ~/Public/github/banner-studio
 cd ~/Public/github/banner-studio
 git init -b main
 git add .
-git commit -m "chore: split banner-studio v1.06 into modular repo"
+git commit -m "chore: split banner-studio v1.07 into modular repo"
 git remote add origin git@github.com:<username>/banner-studio.git
 git push -u origin main
 ```
@@ -64,10 +64,10 @@ git push -u origin main
 
 ### 4.3. Lệnh cập nhật ở các phiên bản sau
 ```fish
-unzip -o ~/Downloads/banner-studio-v1.07.zip -d ~/Public/github/banner-studio
+unzip -o ~/Downloads/banner-studio-v1.08.zip -d ~/Public/github/banner-studio
 cd ~/Public/github/banner-studio
 git add .
-git commit -m "feat: update banner-studio v1.07"
+git commit -m "feat: update banner-studio v1.08"
 git push
 ```
 
@@ -93,7 +93,7 @@ ls -la ~/Public/github/banner-studio ~/Public/github/banner-studio/css ~/Public/
 grep -n "APP_VER" ~/Public/github/banner-studio/js/core.js
 ```
 2. Mở trang trên trình duyệt (nhấn `Ctrl+Shift+R` nếu dùng GitHub Pages) và kiểm tra:
-   - Góc dưới phải hiển thị đúng **`v1.06`**.
+   - Góc dưới phải hiển thị đúng **`v1.07`**.
    - Mở DevTools (`F12` → Console) không có lỗi đỏ.
    - Bấm chèn 1 mẫu Badge decal → chữ hiển thị đúng font đậm `Roboto Condensed` (xác nhận `js/font-data.js` nạp thành công).
    - Bấm **Xuất PNG** xuất ra ảnh `1000 × 1000 px` đúng font.
