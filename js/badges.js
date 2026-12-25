@@ -1,5 +1,5 @@
 'use strict';
-/* ---------- HỆ THỐNG BADGE DECAL (8 mẫu độc lập, trang trọng, tối ưu đọc trên điện thoại) ---------- */
+/* ---------- HỆ THỐNG BADGE DECAL (8 mẫu độc lập: 4 ngang · 4 đứng, tối ưu đọc trên điện thoại) ---------- */
 const BADGE_PALETTES=[
   {id:'teal',   name:'Cổ vịt · Kim',   bg1:'#0F3A42', bg2:'#F2D27A', c1:'#FFFFFF', c2:'#0F3A42', c2s:'#F5D67B', bd:'#D6B46A', dark:true},
   {id:'slate',  name:'Than chì · Kem', bg1:'#1B2430', bg2:'#F3D98B', c1:'#FFFFFF', c2:'#1B2430', c2s:'#F3D98B', bd:'#C9B27C', dark:true},
@@ -10,14 +10,14 @@ const BADGE_PALETTES=[
 ];
 
 const BADGE_STYLES=[
-  {key:'split1', name:'Thanh đôi #1',  rows:1, tag:'1D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:36, s2:31, gap:0,  ls1:0.7, ls2:0.6, rx:6, bg1:'#0F3A42', bg2:'#F2D27A', c1:'#FFFFFF', c2:'#0F3A42', bd:'#D6B46A', shadow:true}, pos:'aboveFloor'},
-  {key:'slim2',  name:'Thanh mảnh #2', rows:1, tag:'1D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:36, s2:30, gap:22, ls1:0.8, ls2:1.3, rx:4, bg1:'#FCFBF8', bg2:'#B89347', c1:'#1C2329', c2:'#8E1F24', bd:'#C4A974', shadow:true}, pos:'topCenter'},
-  {key:'pill1',  name:'Viên thuốc #1', rows:1, tag:'1D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:35, s2:29, gap:16, ls1:0.6, ls2:0.6, rx:40,bg1:'#1B2430', bg2:'#F3D98B', c1:'#FFFFFF', c2:'#1B2430', bd:'#C9B27C', shadow:true}, pos:'topCenter'},
-  {key:'stack1', name:'Góc 2 tầng #1', rows:2, tag:'2D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:27, s2:22, gap:14, ls1:0.5, ls2:1.1, rx:8, bg1:'#0C353D', bg2:'#D6B46A', c1:'#FFFFFF', c2:'#F5D67B', bd:'#D6B46A', shadow:true}, pos:'cornerBR'},
-  {key:'card2',  name:'Góc thẻ kép #2',rows:2, tag:'2D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:27, s2:22, gap:12, ls1:0.5, ls2:1.2, rx:8, bg1:'#FFFFFF', bg2:'#142D4C', c1:'#152536', c2:'#F5DDA0', bd:'#CBD4E1', shadow:true}, pos:'cornerBR'},
-  {key:'frame1', name:'Viền đôi #1',   rows:2, tag:'2D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:36, s2:29, gap:16, ls1:0.8, ls2:1.7, rx:3, bg1:'#FAF6EE', bg2:'#B89347', c1:'#2B1F16', c2:'#8E1F24', bd:'#B89347', shadow:true}, pos:'safeRight'},
-  {key:'ribbon', name:'Ruy-băng góc',  rows:2, tag:'2D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:26, s2:21, gap:13, ls1:0.5, ls2:1.0, rx:2, bg1:'#183A37', bg2:'#E5C375', c1:'#FFFFFF', c2:'#F2D891', bd:'#E5C375', shadow:true}, pos:'cornerBR'},
-  {key:'vert1',  name:'Thẻ đứng #1',   rows:2, tag:'Đứng', def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:31, s2:23, gap:10, ls1:0.6, ls2:1.0, rx:10, bg1:'#7E1922', bg2:'#F3D78A', c1:'#FFFFFF', c2:'#5A1015', bd:'#DFBA69', shadow:true}, pos:'cornerBR'}
+  {key:'split1', name:'Thanh đôi #1',   rows:1, tag:'1D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:36, s2:31, gap:0,  ls1:0.7, ls2:0.6, rx:6,  bg1:'#0F3A42', bg2:'#F2D27A', c1:'#FFFFFF', c2:'#0F3A42', bd:'#D6B46A', shadow:true}, pos:'aboveFloor'},
+  {key:'slim2',  name:'Thanh mảnh #2',  rows:1, tag:'1D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:36, s2:30, gap:22, ls1:0.8, ls2:1.3, rx:4,  bg1:'#FCFBF8', bg2:'#B89347', c1:'#1C2329', c2:'#8E1F24', bd:'#C4A974', shadow:true}, pos:'topCenter'},
+  {key:'pill1',  name:'Viên thuốc #1',  rows:1, tag:'1D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:35, s2:29, gap:16, ls1:0.6, ls2:0.6, rx:40, bg1:'#1B2430', bg2:'#F3D98B', c1:'#FFFFFF', c2:'#1B2430', bd:'#C9B27C', shadow:true}, pos:'topCenter'},
+  {key:'card2',  name:'Góc thẻ kép #2', rows:2, tag:'2D',   def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:27, s2:22, gap:12, ls1:0.5, ls2:1.2, rx:8,  bg1:'#FFFFFF', bg2:'#142D4C', c1:'#152536', c2:'#F5DDA0', bd:'#CBD4E1', shadow:true}, pos:'cornerBR'},
+  {key:'vert1',  name:'Thẻ đứng #1',    rows:2, tag:'Đứng', def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:31, s2:23, gap:10, ls1:0.6, ls2:1.0, rx:10, bg1:'#7E1922', bg2:'#F3D78A', c1:'#FFFFFF', c2:'#5A1015', bd:'#DFBA69', shadow:true}, pos:'cornerBR'},
+  {key:'vert2',  name:'Thẻ đứng #2',    rows:2, tag:'Đứng', def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:30, s2:22, gap:10, ls1:0.6, ls2:1.0, rx:8,  bg1:'#FCFBF8', bg2:'#8E1F24', c1:'#1C2329', c2:'#FFFFFF', bd:'#B89347', shadow:true}, pos:'cornerBR'},
+  {key:'pillar', name:'Cột đứng mảnh',  rows:2, tag:'Đứng', def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:26, s2:20, gap:8,  ls1:0.4, ls2:0.7, rx:6,  bg1:'#142D4C', bg2:'#E8CFA0', c1:'#FFFFFF', c2:'#142D4C', bd:'#E8CFA0', shadow:true}, pos:'cornerBR'},
+  {key:'seal',   name:'Tem tròn #1',    rows:2, tag:'Đứng', def:{t1:'DECAL DÁN TƯỜNG', t2:'CÓ KEO SẴN', font:'rc', bold:true, s1:27, s2:21, gap:8,  ls1:0.5, ls2:0.8, rx:0,  bg1:'#0F3A42', bg2:'#F2D27A', c1:'#FFFFFF', c2:'#0F3A42', bd:'#D6B46A', shadow:true}, pos:'cornerBR'}
 ];
 const badgeMeta=k=>BADGE_STYLES.find(s=>s.key===(k==='dock'?'vert1':k))||BADGE_STYLES[0];
 
@@ -74,12 +74,6 @@ function badgeMetrics(it){
     const w=Math.max(w1,w2)+px*2;
     return{w:r(Math.max(w,210),1),h:h1+h2,h1,h2,w1,w2};
   }
-  if(k==='ribbon'){
-    const slant=Math.round(Math.max(16,s1*.58)), barW=7, px=Math.max(15,s1*.56), py=Math.round(s1*.52);
-    const h=Math.round(py*2+s1*.88+(it.t2?gap+s2*.88:0));
-    const w=Math.max(w1,w2)+slant+px*2+barW;
-    return{w:r(Math.max(w,220),1),h,slant,barW,px,py,w1,w2};
-  }
   if(k==='vert1'){
     const lines1=splitVertLines(it.t1);
     const s1a=lines1.length>=2?r(s1*1.18,1):s1, s1b=lines1.length>=2?r(s1*.92,1):s1;
@@ -94,6 +88,52 @@ function badgeMetrics(it){
     const h=Math.max(h1+h2,Math.round(w*1.12));
     const h1Adj=h-h2;
     return{w:r(w,1),h,h1:h1Adj,h2,lines1,s1a,s1b,subGap,w1:mw1,w2};
+  }
+  if(k==='vert2'){
+    const lines1=splitVertLines(it.t1);
+    const s1a=lines1.length>=2?r(s1*1.16,1):s1, s1b=lines1.length>=2?r(s1*.92,1):s1;
+    const mw1=lines1.reduce((mx,ln,i)=>Math.max(mx,twBadge(ln,i===0?s1a:s1b,ls1,it.font,it.bold)),0);
+    const px=Math.max(18,s1*.60), subGap=Math.max(8,Math.round(gap*.82));
+    const topPad=Math.round(s1*.76), botPad=Math.round(s1*.66);
+    const text1H=lines1.reduce((acc,_,i)=>acc+(i?subGap:0)+(i===0?s1a:s1b)*.80,0);
+    const h1=Math.max(Math.round(topPad+text1H+botPad),Math.round(s1*3.8));
+    const h2=it.t2?Math.max(Math.round(s2*2.45+Math.max(0,gap-10)*.5),54):0;
+    const rawW=Math.max(mw1,w2)+px*2;
+    const w=Math.max(170,rawW);
+    const h=Math.max(h1+h2,Math.round(w*1.14));
+    const h1Adj=h-h2;
+    return{w:r(w,1),h,h1:h1Adj,h2,lines1,s1a,s1b,subGap,w1:mw1,w2};
+  }
+  if(k==='pillar'){
+    const lines1=splitVertLines(it.t1);
+    const s1a=lines1.length>=2?r(s1*1.12,1):s1, s1b=lines1.length>=2?r(s1*.88,1):s1;
+    const mw1=lines1.reduce((mx,ln,i)=>Math.max(mx,twBadge(ln,i===0?s1a:s1b,ls1,it.font,it.bold)),0);
+    const barW=Math.max(7,Math.round(s1*.28)), px=Math.max(11,s1*.42), subGap=Math.max(6,Math.round(gap*.78));
+    const topPad=Math.round(s1*.66), botPad=Math.round(s1*.58);
+    const text1H=lines1.reduce((acc,_,i)=>acc+(i?subGap:0)+(i===0?s1a:s1b)*.80,0);
+    const h1=Math.max(Math.round(topPad+text1H+botPad),Math.round(s1*3.65));
+    const h2=it.t2?Math.max(Math.round(s2*2.35+Math.max(0,gap-8)*.45),48):0;
+    const rawW=Math.max(mw1+barW+px*2,w2+px*2);
+    const w=Math.max(142,rawW);
+    const h=Math.max(h1+h2,Math.round(w*1.24));
+    const h1Adj=h-h2;
+    return{w:r(w,1),h,h1:h1Adj,h2,barW,lines1,s1a,s1b,subGap,w1:mw1,w2};
+  }
+  if(k==='seal'){
+    const lines1=splitVertLines(it.t1);
+    const s1a=lines1.length>=2?r(s1*1.15,1):s1, s1b=lines1.length>=2?r(s1*.90,1):s1;
+    const mw1=lines1.reduce((mx,ln,i)=>Math.max(mx,twBadge(ln,i===0?s1a:s1b,ls1,it.font,it.bold)),0);
+    const subGap=Math.max(6,Math.round(gap*.75));
+    const text1H=lines1.reduce((acc,_,i)=>acc+(i?subGap:0)+(i===0?s1a:s1b)*.80,0);
+    const d=Math.max(184,Math.ceil(Math.max(mw1/.82,it.t2?w2/.74:0,(text1H+(it.t2?s2+gap*2:0))*1.62)));
+    return{w:d,h:d,d,lines1,s1a,s1b,subGap,w1:mw1,w2};
+  }
+  /* tương thích ngược cho dự án .json cũ (ribbon, frame1, stack1) */
+  if(k==='ribbon'){
+    const slant=Math.round(Math.max(16,s1*.58)), barW=7, px=Math.max(15,s1*.56), py=Math.round(s1*.52);
+    const h=Math.round(py*2+s1*.88+(it.t2?gap+s2*.88:0));
+    const w=Math.max(w1,w2)+slant+px*2+barW;
+    return{w:r(Math.max(w,220),1),h,slant,barW,px,py,w1,w2};
   }
   if(k==='frame1'){
     const px=Math.max(28,s1*.84), py=Math.round(s1*.52);
@@ -123,10 +163,10 @@ function badgePosPreset(it,mode){
 function applyBadgePalette(it,pal){
   it.bd=pal.bd;
   const k=it.style==='dock'?'vert1':it.style;
-  if(k==='card2'){
-    if(pal.dark){it.bg1='#FFFFFF';it.c1=pal.bg1;it.bg2=pal.bg1;it.c2=pal.c2s}
+  if(k==='card2'||k==='vert2'){
+    if(pal.dark){it.bg1=k==='vert2'?'#FCFBF8':'#FFFFFF';it.c1=pal.bg1;it.bg2=pal.bg1;it.c2=pal.c2s}
     else{it.bg1=pal.bg1;it.c1=pal.c1;it.bg2=pal.bg2;it.c2=pal.c2}
-  }else if(k==='split1'||k==='pill1'||k==='vert1'){
+  }else if(k==='split1'||k==='pill1'||k==='vert1'||k==='pillar'||k==='seal'){
     it.bg1=pal.bg1;it.bg2=pal.bg2;it.c1=pal.c1;it.c2=pal.c2;
   }else{
     it.bg1=pal.bg1;it.bg2=pal.bg2;it.c1=pal.c1;it.c2=pal.c2s;
@@ -198,25 +238,6 @@ function renderBadges(){
       inner+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="none" stroke="${bd}" stroke-width="1.5"/>`;
       inner+=txt(it.t1,x+w/2,y+m.h1/2+s1*.345,s1,c1,ls1);
       if(it.t2)inner+=txt(it.t2,x+w/2,y+m.h1+m.h2/2+s2*.345,s2,c2,ls2);
-    }else if(k==='frame1'){
-      const cx=x+w/2, y1=y+m.py+s1*.80, y2=y1+gap+s2*.80;
-      inner+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${bg1}" stroke="${bd}" stroke-width="2.2"/>`;
-      inner+=`<rect x="${r(x+5.5,1)}" y="${r(y+5.5,1)}" width="${r(w-11,1)}" height="${r(h-11,1)}" rx="${Math.max(0,r(rx-2,1))}" fill="none" stroke="${bd}" stroke-width="1" stroke-opacity="0.78"/>`;
-      inner+=txt(it.t1,cx,y1,s1,c1,ls1);
-      if(it.t2){
-        const ly=y2-s2*.33, hw=m.w2/2+10, lw=16;
-        inner+=`<line x1="${r(cx-hw-lw,1)}" y1="${r(ly,1)}" x2="${r(cx-hw,1)}" y2="${r(ly,1)}" stroke="${bd}" stroke-width="1.5"/>`;
-        inner+=`<line x1="${r(cx+hw,1)}" y1="${r(ly,1)}" x2="${r(cx+hw+lw,1)}" y2="${r(ly,1)}" stroke="${bd}" stroke-width="1.5"/>`;
-        inner+=txt(it.t2,cx,y2,s2,c2,ls2);
-      }
-    }else if(k==='ribbon'){
-      const cx=x+m.slant+(w-m.slant-m.barW)/2, y1=y+m.py+s1*.80, y2=y1+gap+s2*.80;
-      const pts=`${r(x+m.slant,1)},${y} ${r(x+w,1)},${y} ${r(x+w,1)},${r(y+h,1)} ${x},${r(y+h,1)}`;
-      inner+=`<polygon points="${pts}" fill="${bg1}"/>`;
-      inner+=`<rect x="${r(x+w-m.barW,1)}" y="${y}" width="${m.barW}" height="${h}" fill="${bg2}"/>`;
-      inner+=`<line x1="${r(x+m.slant+2,1)}" y1="${r(y+1,1)}" x2="${r(x+w-m.barW,1)}" y2="${r(y+1,1)}" stroke="${bd}" stroke-width="1.2" stroke-opacity="0.55"/>`;
-      inner+=txt(it.t1,cx,y1,s1,c1,ls1);
-      if(it.t2)inner+=txt(it.t2,cx,y2,s2,c2,ls2);
     }else if(k==='vert1'){
       const cx=x+w/2, lines=m.lines1;
       inner+=`<defs><clipPath id="${clId}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/></clipPath></defs>`;
@@ -239,6 +260,96 @@ function renderBadges(){
         inner+=`<polygon points="${r(cx,1)},${r(y+m.h1-4.5,1)} ${r(cx+5,1)},${r(y+m.h1,1)} ${r(cx,1)},${r(y+m.h1+4.5,1)} ${r(cx-5,1)},${r(y+m.h1,1)}" fill="${bg2}" stroke="${bg1}" stroke-width="1.5"/>`;
         inner+=txt(it.t2,cx,y+m.h1+m.h2/2+s2*.345,s2,c2,ls2);
       }
+    }else if(k==='vert2'){
+      const cx=x+w/2, lines=m.lines1;
+      inner+=`<defs><clipPath id="${clId}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/></clipPath></defs>`;
+      inner+=`<g clip-path="url(#${clId})">`;
+      inner+=`<rect x="${x}" y="${y}" width="${w}" height="${m.h1}" fill="${bg1}"/>`;
+      if(it.t2)inner+=`<rect x="${x}" y="${r(y+m.h1,1)}" width="${w}" height="${r(m.h2+1,1)}" fill="${bg2}"/>`;
+      inner+=`</g>`;
+      inner+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="none" stroke="${bd}" stroke-width="1.8"/>`;
+      if(m.h1>24){
+        inner+=`<rect x="${r(x+5.5,1)}" y="${r(y+5.5,1)}" width="${r(w-11,1)}" height="${r(m.h1-11,1)}" rx="${Math.max(0,r(rx-3,1))}" fill="none" stroke="${bd}" stroke-width="1" stroke-opacity="0.7"/>`;
+      }
+      const blockH=lines.reduce((acc,_,i)=>acc+(i?m.subGap:0)+(i===0?m.s1a:m.s1b)*.80,0);
+      let curY=y+6+(m.h1-12-blockH)/2;
+      lines.forEach((ln,i)=>{
+        const sz=i===0?m.s1a:m.s1b;
+        const ls=i===0&&lines.length>=2?ls1+1.1:ls1;
+        curY+=sz*.80;
+        inner+=txt(ln,cx,curY,sz,c1,ls);
+        curY+=m.subGap;
+      });
+      if(it.t2){
+        inner+=`<line x1="${r(x+6,1)}" y1="${r(y+m.h1,1)}" x2="${r(x+w-6,1)}" y2="${r(y+m.h1,1)}" stroke="${bd}" stroke-width="1.2"/>`;
+        inner+=txt(it.t2,cx,y+m.h1+m.h2/2+s2*.345,s2,c2,ls2);
+      }
+    }else if(k==='pillar'){
+      const cx1=x+m.barW+(w-m.barW)/2, cx2=x+w/2, lines=m.lines1;
+      inner+=`<defs><clipPath id="${clId}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/></clipPath></defs>`;
+      inner+=`<g clip-path="url(#${clId})">`;
+      inner+=`<rect x="${x}" y="${y}" width="${w}" height="${m.h1}" fill="${bg1}"/>`;
+      inner+=`<rect x="${x}" y="${y}" width="${m.barW}" height="${m.h1}" fill="${bg2}"/>`;
+      if(it.t2)inner+=`<rect x="${x}" y="${r(y+m.h1,1)}" width="${w}" height="${r(m.h2+1,1)}" fill="${bg2}"/>`;
+      inner+=`</g>`;
+      inner+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="none" stroke="${bd}" stroke-width="1.4" stroke-opacity="0.85"/>`;
+      const blockH=lines.reduce((acc,_,i)=>acc+(i?m.subGap:0)+(i===0?m.s1a:m.s1b)*.80,0);
+      let curY=y+(m.h1-blockH)/2;
+      lines.forEach((ln,i)=>{
+        const sz=i===0?m.s1a:m.s1b;
+        const ls=i===0&&lines.length>=2?ls1+0.9:ls1;
+        curY+=sz*.80;
+        inner+=txt(ln,cx1,curY,sz,c1,ls);
+        curY+=m.subGap;
+      });
+      if(it.t2){
+        inner+=txt(it.t2,cx2,y+m.h1+m.h2/2+s2*.345,s2,c2,ls2);
+      }
+    }else if(k==='seal'){
+      const R=w/2, cx=x+R, cy=y+R, bandY=it.t2?y+h*.62:y+h, lines=m.lines1;
+      inner+=`<defs><clipPath id="${clId}"><circle cx="${r(cx,1)}" cy="${r(cy,1)}" r="${r(R,1)}"/></clipPath></defs>`;
+      inner+=`<g clip-path="url(#${clId})">`;
+      inner+=`<circle cx="${r(cx,1)}" cy="${r(cy,1)}" r="${r(R,1)}" fill="${bg1}"/>`;
+      if(it.t2){
+        inner+=`<rect x="${x}" y="${r(bandY,1)}" width="${w}" height="${r(y+h-bandY+1,1)}" fill="${bg2}"/>`;
+        inner+=`<line x1="${x}" y1="${r(bandY,1)}" x2="${r(x+w,1)}" y2="${r(bandY,1)}" stroke="${bd}" stroke-width="1.6"/>`;
+      }
+      inner+=`</g>`;
+      inner+=`<circle cx="${r(cx,1)}" cy="${r(cy,1)}" r="${r(R-1.1,1)}" fill="none" stroke="${bd}" stroke-width="2.2"/>`;
+      inner+=`<circle cx="${r(cx,1)}" cy="${r(cy,1)}" r="${r(Math.max(4,R-6.5),1)}" fill="none" stroke="${bd}" stroke-width="1" stroke-opacity="0.68"/>`;
+      const blockH=lines.reduce((acc,_,i)=>acc+(i?m.subGap:0)+(i===0?m.s1a:m.s1b)*.80,0);
+      const topZoneH=(bandY-y)-18;
+      let curY=y+16+Math.max(0,(topZoneH-blockH)/2);
+      lines.forEach((ln,i)=>{
+        const sz=i===0?m.s1a:m.s1b;
+        const ls=i===0&&lines.length>=2?ls1+1.0:ls1;
+        curY+=sz*.80;
+        inner+=txt(ln,cx,curY,sz,c1,ls);
+        curY+=m.subGap;
+      });
+      if(it.t2){
+        const botMid=bandY+(y+h-12-bandY)/2;
+        inner+=txt(it.t2,cx,botMid+s2*.31,s2,c2,ls2);
+      }
+    }else if(k==='frame1'){
+      const cx=x+w/2, y1=y+m.py+s1*.80, y2=y1+gap+s2*.80;
+      inner+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${bg1}" stroke="${bd}" stroke-width="2.2"/>`;
+      inner+=`<rect x="${r(x+5.5,1)}" y="${r(y+5.5,1)}" width="${r(w-11,1)}" height="${r(h-11,1)}" rx="${Math.max(0,r(rx-2,1))}" fill="none" stroke="${bd}" stroke-width="1" stroke-opacity="0.78"/>`;
+      inner+=txt(it.t1,cx,y1,s1,c1,ls1);
+      if(it.t2){
+        const ly=y2-s2*.33, hw=m.w2/2+10, lw=16;
+        inner+=`<line x1="${r(cx-hw-lw,1)}" y1="${r(ly,1)}" x2="${r(cx-hw,1)}" y2="${r(ly,1)}" stroke="${bd}" stroke-width="1.5"/>`;
+        inner+=`<line x1="${r(cx+hw,1)}" y1="${r(ly,1)}" x2="${r(cx+hw+lw,1)}" y2="${r(ly,1)}" stroke="${bd}" stroke-width="1.5"/>`;
+        inner+=txt(it.t2,cx,y2,s2,c2,ls2);
+      }
+    }else if(k==='ribbon'){
+      const cx=x+m.slant+(w-m.slant-m.barW)/2, y1=y+m.py+s1*.80, y2=y1+gap+s2*.80;
+      const pts=`${r(x+m.slant,1)},${y} ${r(x+w,1)},${y} ${r(x+w,1)},${r(y+h,1)} ${x},${r(y+h,1)}`;
+      inner+=`<polygon points="${pts}" fill="${bg1}"/>`;
+      inner+=`<rect x="${r(x+w-m.barW,1)}" y="${y}" width="${m.barW}" height="${h}" fill="${bg2}"/>`;
+      inner+=`<line x1="${r(x+m.slant+2,1)}" y1="${r(y+1,1)}" x2="${r(x+w-m.barW,1)}" y2="${r(y+1,1)}" stroke="${bd}" stroke-width="1.2" stroke-opacity="0.55"/>`;
+      inner+=txt(it.t1,cx,y1,s1,c1,ls1);
+      if(it.t2)inner+=txt(it.t2,cx,y2,s2,c2,ls2);
     }else{
       const cx=x+w/2, y1=y+m.py+s1*.80, y2=y1+gap+s2*.80;
       inner+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${bg1}" stroke="${bd}" stroke-width="1.5" stroke-opacity="0.85"/>`;

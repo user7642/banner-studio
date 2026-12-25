@@ -306,7 +306,6 @@ function inspSafe(){
     segF([['land','Ngang','land'],['port','Dọc','port']],()=>C.orient,v=>C.orient=v),
     h('p',{class:'hint'},`Khung ${C.orient==='port'?'dọc':'ngang'}: X ${Math.round(p.x)}–${Math.round(p.x+p.w)}, Y ${Math.round(p.y)}–${Math.round(p.y+p.h)} (${Math.round(p.w)} × ${Math.round(p.h)} px). ${pzMode}`),
     (p.src==='tpl'||p.src==='saved')?h('button',{class:'btn sm danger full',type:'button',onclick:()=>resetPhotoZone(C.orient)},'Đặt lại vùng gốc'):null)):null;
-  const expSec=sec('Gửi ảnh bản đồ vùng cho AI',h('div',{class:'stack'},
-    switchF('Kèm lớp vùng khi Chép / Xuất PNG',()=>C.exp,v=>C.exp=v),
-    h('p',{class:'hint'},'Mặc định TẮT để ảnh bìa xuất ra sạch đẹp. Bật lên rồi bấm nút Chép ảnh PNG ở thanh trên để dán bản đồ vùng 1000×1000 thẳng vào khung chat AI.')));
+  const expSec=sec('Chép / Xuất PNG cho AI',
+    h('p',{class:'hint'},'Khi Hiển thị vùng đang BẬT, bấm Chép ảnh PNG hoặc Xuất PNG ở thanh trên sẽ tự lưu kèm đúng các vùng và lưới đang bật (khung 1000×1000) để dán thẳng cho AI. Tắt Hiển thị vùng để xuất ảnh bìa sản phẩm sạch 100%.'));
   return[hd,visSec,phSec,expSec].filter(Boolean)}

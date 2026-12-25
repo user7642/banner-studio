@@ -5,7 +5,7 @@
    theo định dạng thập phân 2 chữ số (v1.04 -> v1.05 -> ... -> v1.10)
    và đồng bộ chuỗi ?v=... trong index.html.
    ===================================================================== */
-const APP_VER='v1.05';
+const APP_VER='v1.06';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const SVGNS='http://www.w3.org/2000/svg', XL='http://www.w3.org/1999/xlink';
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -30,7 +30,7 @@ const STORE=new Map();                 // id ảnh -> {src,nw,nh,name}
 const FONTS={rc:{css:"RCEmb,'Roboto Condensed','Arial Narrow',Arial,sans-serif",w:()=>800,label:'Roboto Condensed (nhúng sẵn)'},
              sans:{css:"'Be Vietnam Pro',Arial,Helvetica,sans-serif",w:b=>b?700:400,label:'Sans hệ thống'},
              serif:{css:"Georgia,'Times New Roman',serif",w:b=>b?700:400,label:'Serif hệ thống'}};
-const defaultSafeCfg=()=>({floor:true,safe:true,photo:true,orient:'land',maybe:false,ruler:false,exp:false});
+const defaultSafeCfg=()=>({floor:true,safe:true,photo:true,orient:'land',maybe:false,ruler:false});
 function newState(){return{bg:'#ffffff',images:[],badges:[],texts:[],tplZone:null,
   safe:false, safeCfg:defaultSafeCfg(),
   loupe:{on:false,placed:false,cx:500,cy:390,r:150,k:3,off:null,shape:'round',bw:6,col:'#083A44',shadow:true,handle:true,link:false,safe:true}}}
@@ -67,7 +67,7 @@ function persist(){try{const L=S.loupe,C=S.safeCfg||defaultSafeCfg();
   if((prevL!==null&&prevL!==sL)||(prevC!==null&&prevC!==sC))markLocalSettingsChanged();
 }catch(e){}}
 function loadPrefs(){try{const o=JSON.parse(localStorage.getItem('bannerStudio.loupe2')||'null');if(o)Object.assign(S.loupe,o,{on:false,placed:false});
-  const c=JSON.parse(localStorage.getItem('bannerStudio.safeCfg1')||'null');if(c)Object.assign(S.safeCfg,c,{exp:false});
+  const c=JSON.parse(localStorage.getItem('bannerStudio.safeCfg1')||'null');if(c){Object.assign(S.safeCfg,c);delete S.safeCfg.exp}
   const so=localStorage.getItem('bannerStudio.safeOn1');if(so!==null)S.safe=(so==='1')}catch(e){}}
 
 /* ---------- hình học vùng đặt ảnh & phân loại ảnh ---------- */
@@ -209,7 +209,7 @@ async function replaceImageFile(f,targetId){if(!f||!f.type.startsWith('image/'))
   }catch(err){toast(err?.message==='decode'?'Tập tin ảnh bị lỗi hoặc không hợp lệ: '+f.name:'Không đọc được tập tin ảnh: '+f.name)}
 }
 function resetCanvas(){
-  const L=S.loupe, sf=S.safe, sc=Object.assign(defaultSafeCfg(),S.safeCfg||{},{orient:'land',exp:false});
+  const L=S.loupe, sf=S.safe, sc=Object.assign(defaultSafeCfg(),S.safeCfg||{},{orient:'land'});delete sc.exp;
   S=newState();S.safe=sf;S.safeCfg=sc;Object.assign(S.loupe,L,{on:false,placed:false});
   sel=sf?{t:'safe',id:'safe'}:null;$('#docname').value=lastAuto=NAME_DEF;
   commit();renderAll();toast('Đã xóa trắng canvas (Ctrl+Z để hoàn tác).');

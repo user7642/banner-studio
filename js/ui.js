@@ -68,7 +68,7 @@ function inspSel(){const it=selItem();
     const cntSec=sec('Nội dung',h('div',{class:'stack'},
       txtF('Cụm 1 (chính)',()=>it.t1,v=>it.t1=v),
       txtF('Cụm 2 (phụ)',()=>it.t2,v=>it.t2=v),
-      metaCur.key==='vert1'?h('p',{class:'hint'},'Mẹo Thẻ đứng: cụm 1 tự ngắt 2 dòng cân đối (có thể dùng dấu "/" để tự chọn chỗ ngắt dòng).'):null));
+      metaCur.tag==='Đứng'?h('p',{class:'hint'},'Mẹo mẫu đứng: cụm 1 tự ngắt 2 dòng cân đối (có thể dùng dấu "/" để tự chọn chỗ ngắt dòng).'):null));
     const typSec=sec('Phân cấp chữ & giãn cách',h('div',{class:'stack'},
       selF('Font',Object.entries(FONTS).map(([k,v])=>[k,v.label]),()=>it.font,v=>it.font=v),
       h('div',{class:'grid2'},
@@ -274,7 +274,7 @@ function leftBlocks(){return[
     tile('text','Chữ',()=>insertBlock('text'),'text'),
     logoTile())),
   bgLibSection(),
-  sec('Badge decal (8 mẫu độc lập)',h('div',{class:'btiles'},...BADGE_STYLES.map(badgeTile)),
+  sec('Badge decal (4 ngang · 4 đứng)',h('div',{class:'btiles'},...BADGE_STYLES.map(badgeTile)),
     h('p',{class:'hint',style:'margin-top:6px'},'Bấm đặt trong vùng an toàn hoặc kéo thả vào canvas.'))]}
 const PRESETS={
   text:()=>({text:'Tiêu đề',x:500,y:420,size:64,color:'#1e1e1e'})};
@@ -345,15 +345,15 @@ $('#fileProj').addEventListener('change',e=>{const f=e.target.files[0];if(!f)ret
   }catch(err){toast('Không đọc được tập tin dự án.')}};fr.readAsText(f);e.target.value=''});
 const fname=()=>($('#docname').value||'banner').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'banner';
 function dl(blob,name){const a=h('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-function svgString(){const c=$('#doc').cloneNode(true);c.setAttribute('width',1000);c.setAttribute('height',1000);c.removeAttribute('id');
-  if(S.safe&&S.safeCfg&&S.safeCfg.exp){const g=document.createElementNS(SVGNS,'g');g.innerHTML=safeMarkup();c.appendChild(g)}
+function svgString(includeSafe=true){const c=$('#doc').cloneNode(true);c.setAttribute('width',1000);c.setAttribute('height',1000);c.removeAttribute('id');
+  if(includeSafe&&S.safe){const g=document.createElementNS(SVGNS,'g');g.innerHTML=safeMarkup();c.appendChild(g)}
   const t=c.querySelectorAll('[style*="display: none"]');t.forEach(n=>n.remove());return'<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(c)}
-function raster(px=1000){return new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([svgString()],{type:'image/svg+xml;charset=utf-8'})),im=new Image();
+function raster(px=1000,includeSafe=true){return new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([svgString(includeSafe)],{type:'image/svg+xml;charset=utf-8'})),im=new Image();
   im.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=px;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,px,px);x.drawImage(im,0,0,px,px);URL.revokeObjectURL(url);res(cv)};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('raster'))};im.src=url})}
-$('#bPng').onclick=async()=>{try{const cv=await raster(1000),suf=(S.safe&&S.safeCfg?.exp?(S.safeCfg.ruler?'-vung-luoi':'-vung'):'');cv.toBlob(b=>dl(b,fname()+suf+'.png'),'image/png')}catch(e){toast('Không xuất được PNG. Vui lòng thử lại.')}};
-async function copyPng(){try{if(!navigator.clipboard||typeof ClipboardItem==='undefined')throw new Error('no-api');const cv=await raster(1000),blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Đã chép ảnh 1000×1000 vào Clipboard (Ctrl+V để dán).')}catch(e){toast('Trình duyệt không hỗ trợ chép ảnh trực tiếp từ file://. Hãy dùng nút Xuất PNG.')}}
+$('#bPng').onclick=async()=>{try{const withSafe=!!S.safe, cv=await raster(1000,withSafe), suf=withSafe?(S.safeCfg?.ruler?'-vung-luoi':'-vung'):'';cv.toBlob(b=>{dl(b,fname()+suf+'.png');if(withSafe)toast('Đã xuất PNG kèm lớp vùng đang bật (tắt Hiển thị vùng để xuất ảnh bìa sạch).')},'image/png')}catch(e){toast('Không xuất được PNG. Vui lòng thử lại.')}};
+async function copyPng(){try{if(!navigator.clipboard||typeof ClipboardItem==='undefined')throw new Error('no-api');const withSafe=!!S.safe, cv=await raster(1000,withSafe), blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast(withSafe?'Đã chép ảnh 1000×1000 (kèm lớp vùng) vào Clipboard — tắt Hiển thị vùng để chép ảnh sạch.':'Đã chép ảnh 1000×1000 vào Clipboard (Ctrl+V để dán).')}catch(e){toast('Trình duyệt không hỗ trợ chép ảnh trực tiếp từ file://. Hãy dùng nút Xuất PNG.')}}
 $('#bCopyImg').onclick=copyPng;
-$('#bThumb').onclick=async()=>{try{const cv=await raster(1000),sm=document.createElement('canvas');sm.width=sm.height=340;sm.getContext('2d').drawImage(cv,0,0,340,340);
+$('#bThumb').onclick=async()=>{try{const cv=await raster(1000,false),sm=document.createElement('canvas');sm.width=sm.height=340;sm.getContext('2d').drawImage(cv,0,0,340,340);
   const jp=new Image();jp.onerror=()=>toast('Không tạo được ảnh xem thử.');jp.onload=()=>{const a=document.createElement('canvas');a.width=a.height=340;a.getContext('2d').drawImage(jp,0,0);const b=document.createElement('canvas');b.width=b.height=680;const bx=b.getContext('2d');bx.imageSmoothingEnabled=true;bx.drawImage(jp,0,0,680,680);
     $('#mImgs').replaceChildren(h('figure',null,a,h('figcaption',null,'Cỡ thật trên điện thoại (~340px)')),h('figure',null,b,h('figcaption',null,'Phóng 2× để soi chữ')));$('#modal').classList.add('on')};jp.src=sm.toDataURL('image/jpeg',.45)}catch(e){toast('Không tạo được ảnh xem thử.')}};
 $('#mClose').onclick=()=>$('#modal').classList.remove('on');$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')});
