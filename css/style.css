@@ -33,8 +33,12 @@ button{cursor:pointer}
 .btn.full{width:100%;justify-content:center}
 .btn.ghost{border-color:var(--line2)}
 .btn.danger{color:var(--danger);border-color:var(--danger)}
-#docname{width:220px;height:36px;text-align:center;border:0;background:var(--hover);border-radius:var(--r);padding:0 10px;font-weight:500}
+.docbox{display:inline-flex;align-items:center;gap:2px;background:var(--hover);border-radius:var(--r);padding-right:3px}
+#docname{width:208px;height:36px;text-align:center;border:0;background:transparent;border-radius:var(--r);padding:0 6px 0 12px;font-weight:500}
 #docname:focus{outline:2px solid var(--accent);background:#fff}
+#bResetName{width:30px;height:30px;color:var(--muted)}
+#bResetName .ic{width:15px;height:15px}
+#bResetName:hover:not(:disabled){color:var(--ink);background:rgba(0,0,0,.06)}
 .shape[hidden]{display:none}
 .shape{height:36px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;color:var(--muted);font-weight:500}
 .vsep{width:1px;height:24px;background:var(--line);margin:0 4px}

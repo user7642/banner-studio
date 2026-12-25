@@ -7,7 +7,7 @@
 ## 1. Tổng quan & Môi trường chạy
 
 - **Tên dự án:** Banner Studio (`banner-studio`)
-- **Phiên bản hiện tại:** `v1.07` (đồng bộ giữa `APP_VER` trong `js/core.js` và chuỗi `?v=1.07` trong `index.html`)
+- **Phiên bản hiện tại:** `v1.08` (đồng bộ giữa `APP_VER` trong `js/core.js` và chuỗi `?v=1.08` trong `index.html`)
 - **Mục đích:** Công cụ web tạo ảnh bìa sản phẩm TMĐT khung `1000 × 1000 px` (Shopee / TikTok Shop / Lazada) cho decal PVC dán tường (`DECAL DÁN TƯỜNG · CÓ KEO SẴN`), hỗ trợ thư viện nền 1 chạm (IndexedDB), 8 mẫu Badge độc lập, vùng an toàn & lưới tọa độ, kính lúp phóng to, xem thử 340px và đồng bộ Cloud thủ công qua Firebase REST (người dùng tự nhập API Key & Project ID, lưu cục bộ trong `localStorage`).
 - **Môi trường vận hành:** Web tĩnh thuần HTML/CSS/JS (không Node.js, không bundler, không `type="module"`), chạy trực tiếp cả qua `file://` trên Arch Linux lẫn GitHub Pages (`~/Public/github/banner-studio`).
 - **Thứ tự nạp script (bắt buộc giữ nguyên trong `index.html`):**
@@ -26,7 +26,7 @@
 
 | File | Key Symbols | Responsibility |
 |---|---|---|
-| `index.html` | `#app`, `#top`, `#doc`, `#safe`, `#guides`, `#selbox`, `#modal`, `#cmodal`, `#toast`, `#appVer`, SVG `<symbol id="i-*">` | Khung DOM 3 cột cố định, kho 37 biểu tượng SVG, canvas `1000×1000`, các modal/toast, input file ẩn và nạp CSS/JS theo đúng thứ tự với `?v=1.07`. |
+| `index.html` | `#app`, `#top`, `#docname`, `#bResetName`, `#doc`, `#safe`, `#guides`, `#selbox`, `#modal`, `#cmodal`, `#toast`, `#appVer`, SVG `<symbol id="i-*">` | Khung DOM 3 cột cố định, kho 37 biểu tượng SVG, canvas `1000×1000`, các modal/toast, input file ẩn và nạp CSS/JS theo đúng thứ tự với `?v=1.08`. |
 | `css/style.css` | `:root`, `.tiles.cols3`, `.bgl-hd`, `.bgbar`, `.bgitem.on`, `.bgchk`, `.bgmeta`, `.btiles`, `.tpllist`, `.cdot`, `.cloudbg`, `.cloudacc`, `.cloudacc-tg`, `#stage`, `#selbox`, `#toast`, `#cmodal` | Toàn bộ giao diện, bảng biến màu, lưới 3 cột, kiểu nút khóa/mở khóa thư viện nền, dấu tick nền đang chọn, chấm trạng thái Cloud và modal xác nhận. |
 | `js/font-data.js` | `FONT_B64`, `FONT_RANGE` | Dữ liệu font `Roboto Condensed ExtraBold` (WOFF base64 chia 3 dải `latin`, `viet`, `ext`, ~50 KB) phục vụ nhúng thẳng vào SVG để xuất PNG không lỗi font. |
 | `js/core.js` | `APP_VER`, `$`, `$$`, `h`, `ico`, `ibtn`, `FONT_CSS`, `STORE`, `FONTS`, `defaultSafeCfg`, `newState`, `S`, `sel`, `commit`, `undo`, `redo`, `persist`, `loadPrefs`, `getPhotoZones`, `savePhotoZoneFromImg`, `resetPhotoZone`, `activeZoneBox`, `fitItem`, `fitCanvas`, `prepareImageFile`, `addImageFiles`, `replaceImageFile`, `resetCanvas`, `dupSel`, `delSel`, `moveZ`, `toast`, `numF`, `txtF`, `rangeF`, `switchF`, `colorF`, `segF`, `selF`, `sec` | Hằng phiên bản, tiện ích DOM/SVG, nạp `@font-face` từ `FONT_B64`, trạng thái chính `S`, lịch sử Undo/Redo 60 bước, lưu/nạp `localStorage`, vùng đặt ảnh thủ công (Ngang/Dọc), tối ưu ảnh `2200px`, thao tác đối tượng chung và bộ dựng ô nhập cho cột phải. |
@@ -34,7 +34,7 @@
 | `js/canvas.js` | `renderImages`, `applyImg`, `renderTexts`, `txBox`, `rulerSvg`, `photoGuideBox`, `safeMarkup`, `renderSafe`, `toggleSafe`, `safeFloorHit`, `renderCanvas`, `selItem`, `selBox`, `updateSel`, `docPt`, `hitTest`, `select`, `calcSnap`, `onMove`, `onUp`, `lensLayout`, `lensHit`, `handleSeg`, `renderLoupe`, `setLoupeOn`, `toggleLoupe`, `loupeKeys`, `inspLens`, `inspSafe` | Vẽ ảnh/chữ lên `<svg id="doc">`, lớp phủ Hiển thị vùng (Shopee/TikTok che, vùng an toàn, vùng đặt ảnh Ngang/Dọc, vùng có thể bị che, Lưới tọa độ), kéo thả/đổi cỡ/bắt dính nam châm, phím tắt di chuyển và toàn bộ Kính lúp phóng to (`K`) cùng bảng chỉnh `inspLens`/`inspSafe`. |
 | `js/cloud.js` | `TPLS_KEY`, `TPL_AUTO_KEY`, `getTplStore`, `saveTplStore`, `addTemplate`, `applyTemplateData`, `activateTemplate`, `overwriteTemplate`, `deleteTemplate`, `buildSettingsData`, `applySettingsData`, `exportSettings`, `importSettings`, `CLOUD_APP`, `CLOUD_CFG_KEY`, `getCloudCfg`, `saveCloudCfg`, `hasCloudCfg`, `requireCloudCfg`, `saveCloudCfgOnly`, `getCloudAuth`, `normalizeSettings`, `settingsSig`, `diffDirection`, `mergeSettingsData`, `analyzeCloudState`, `updateCloudDots`, `markLocalSettingsChanged`, `openConfirmModal`, `cloudLogin`, `cloudLogout`, `ensureCloudToken`, `fetchCloudRemote`, `pushCloudData`, `cloudCheck`, `cloudUploadPrompt`, `cloudDownloadPrompt`, `cloudMergePrompt`, `jumpToCloud` | Quản lý đa Template, sao lưu/nạp cài đặt `.json`, hộp thoại xác nhận diff (`#cmodal`), lưu cấu hình Firebase cục bộ (`API Key`, `Project ID`), xác thực Firebase REST và đồng bộ thủ công 2 chiều (Kiểm tra / Tải lên / Tải xuống / Hợp nhất) với Firestore. |
 | `js/bg-lib.js` | `BG_CATS`, `BG_DB_NAME`, `BG_BASE_KEY`, `BG_DOC_WARN_BYTES`, `bgLib`, `bgCat`, `bgBusy`, `bgLocked`, `bgRemoteCache`, `bgSync`, `bgStats`, `fmtBytes`, `recomputeBgSync`, `toggleBgLock`, `nextBgLibItem`, `openBgDB`, `loadBgLib`, `compressBgFile`, `addBgLibFiles`, `removeBgLibItem`, `clearBgCatGroup`, `applyBgLibItem`, `clearCanvasBg`, `fetchRemoteBgDocs`, `bgLibCheck`, `bgLibUploadCloud`, `bgLibDownloadCloud` | Thư viện nền 1 chạm lưu IndexedDB (6 nhóm `be`/`ht`/`tt`/`kt`/`dc`/`tc`), chế độ Khóa mặc định trong RAM (`bgLocked=true`, luôn khóa lại sau F5), xoay vòng ảnh kế tiếp, hoàn tác 5 giây khi xóa ảnh/nhóm, đối chiếu đồng bộ chấm cam + viền nút `↑`/`↓` và ước lượng dung lượng kho nền Cloud. |
-| `js/ui.js` | `rtab`, `renderRight`, `selHeader`, `inspSel`, `inspDoc`, `ltab`, `renderLeft`, `tile`, `badgeTile`, `logoTile`, `bgLibSection`, `leftBlocks`, `PRESETS`, `insertBlock`, `LOGO_KEY`, `getLogo`, `pickLogo`, `addLogo`, `leftLayers`, `renderLayers`, `saveProject`, `svgString`, `raster`, `copyPng`, `autoName`, `layoutStage`, `renderAll`, `window.__bs` | Dựng giao diện cột trái (tab `Khối` & `Lớp`) và cột phải (tab `Mục chọn` & `Doc`), lưu/chèn Logo TVD-Store, lưu/mở dự án `.json`, xuất PNG / chép Clipboard (tự động kèm đúng lớp vùng + lưới tọa độ khi nút `Hiển thị vùng` đang bật; xem thử 340px luôn xuất sạch), kéo thả/dán ảnh (kèm chặn thả nhầm vào cột trái khi đang khóa nền), zoom và khởi động ứng dụng. |
+| `js/ui.js` | `rtab`, `renderRight`, `selHeader`, `inspSel`, `inspDoc`, `ltab`, `renderLeft`, `tile`, `badgeTile`, `logoTile`, `bgLibSection`, `leftBlocks`, `PRESETS`, `insertBlock`, `LOGO_KEY`, `getLogo`, `pickLogo`, `addLogo`, `leftLayers`, `renderLayers`, `saveProject`, `svgString`, `raster`, `copyPng`, `NAME_DEF`, `resetDocName`, `autoName`, `layoutStage`, `renderAll`, `window.__bs` | Dựng giao diện cột trái (tab `Khối` & `Lớp`) và cột phải (tab `Mục chọn` & `Doc`), lưu/chèn Logo TVD-Store, lưu/mở dự án `.json`, xuất PNG / chép Clipboard (tự động kèm đúng lớp vùng + lưới tọa độ khi nút `Hiển thị vùng` đang bật; xem thử 340px luôn xuất sạch), kéo thả/dán ảnh (kèm chặn thả nhầm vào cột trái khi đang khóa nền), zoom và khởi động ứng dụng. |
 
 ---
 
@@ -84,7 +84,7 @@
 ## 5. Bố cục UI & Phím tắt
 
 ### 5.1. Bố cục 3 cột
-- **Thanh trên (`#top`):** Hoàn tác/Làm lại, Lưu/Mở/Tạo mới `.json`, ô tên file (`#docname` tự gắn tiền tố `ab-`) + chỉ báo tỉ lệ ảnh, nút Cloud (`#bCloud` + chấm trạng thái), Hiển thị vùng (`#bSafe`), Xem thử 340px (`#bThumb`), Kính lúp (`#bLoupe`), Chép PNG (`#bCopyImg`), Xuất PNG (`#bPng`).
+- **Thanh trên (`#top`):** Hoàn tác/Làm lại, Lưu/Mở/Tạo mới `.json`, ô tên file (`#docname` mặc định `banner-cover`, tự gắn tiền tố `ab-` theo ảnh sản phẩm) kèm nút khôi phục tên mặc định (`#bResetName`) + chỉ báo tỉ lệ ảnh, nút Cloud (`#bCloud` + chấm trạng thái), Hiển thị vùng (`#bSafe`), Xem thử 340px (`#bThumb`), Kính lúp (`#bLoupe`), Chép PNG (`#bCopyImg`), Xuất PNG (`#bPng`).
 - **Cột trái (`#left`):**
   - Tab `Khối`:
     - `CHÈN` (lưới 3 cột): *Ảnh sản phẩm*, *Chữ*, *Logo TVD-Store* (kèm nút bút sửa logo).
@@ -102,7 +102,7 @@
 |---|---|
 | `Ctrl+Z` / `Ctrl+Y` (hoặc `Ctrl+Shift+Z`) | Hoàn tác / Làm lại |
 | `Ctrl+D` | Nhân đôi đối tượng đang chọn |
-| `Ctrl+V` | Dán ảnh trực tiếp từ Clipboard vào canvas |
+| `Ctrl+V` | Dán ảnh trực tiếp từ Clipboard (khi đang chọn **Ảnh nền**, tự động thay thẳng ảnh nền mới và giữ vai trò nền `1000×1000`) |
 | `Delete` / `Backspace` | Xóa đối tượng đang chọn (hoặc tắt Kính lúp) |
 | `Mũi tên` / `Shift + Mũi tên` | Dịch chuyển đối tượng `1 px` / `10 px` |
 | `Alt + Kéo` | Tạm tắt bắt dính đường gióng nam châm |
@@ -116,6 +116,7 @@
 
 ## 6. Changelog rút gọn
 
+- **`v1.08`:** Hỗ trợ nhấn `Ctrl+V` thay trực tiếp ảnh nền mới khi đang chọn đối tượng là Ảnh nền (`isBg === true`), tự gỡ `bgLibId` cũ và giữ nguyên khung `1000×1000`; đổi tên tập tin mặc định sang tiếng Anh `banner-cover` và bổ sung nút khôi phục tên mặc định (`#bResetName`) ngay cạnh ô nhập tên.
 - **`v1.07`:** Sửa lỗi tràn ngang cột phải ở lưới `BADGE DECAL (4 NGANG · 4 ĐỨNG)` bằng `minmax(0,1fr)` + `min-width:0` cho toàn bộ lưới hai bên, cân đều lề trái/phải `.pbody`, tinh gọn kích thước thẻ Badge và tô nhấn nhẹ nhãn `Đứng` (`.btag.v`).
 - **`v1.06`:** Tối ưu bộ Badge decal thành đúng 8 mẫu (4 ngang: *Thanh đôi #1*, *Thanh mảnh #2*, *Viên thuốc #1*, *Góc thẻ kép #2* + 4 đứng: *Thẻ đứng #1*, *Thẻ đứng #2*, *Cột đứng mảnh*, *Tem tròn #1*; gỡ *Ruy-băng góc*, *Viền đôi #1*, *Góc 2 tầng #1* khỏi lưới chọn nhưng giữ tương thích ngược `.json` cũ). Chuyển `Hiển thị vùng` sang cơ chế "thấy gì xuất nấy" (bỏ công tắc phụ `exp`; khi bật Hiển thị vùng, Chép/Xuất PNG tự vẽ kèm đúng các lớp vùng & lưới đang bật).
 - **`v1.05`:** Gỡ hoàn toàn `API Key` và `Project ID` nhúng cứng khỏi mã nguồn để sạch cảnh báo GitHub Secret Scanning; chuyển sang 4 ô nhập `API Key`, `Project ID`, `Email`, `Mật khẩu` (lưu cục bộ `localStorage` tại `bannerStudio.cloudCfg1`) với ngăn `▾ Tài khoản` thu gọn khi đã đăng nhập.

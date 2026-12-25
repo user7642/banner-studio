@@ -15,7 +15,7 @@ AI MAINTENANCE NOTE — QUY TẮC TĂNG PHIÊN BẢN (BẮT BUỘC):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Banner Studio – ảnh bìa sản phẩm</title>
-<link rel="stylesheet" href="css/style.css?v=1.07">
+<link rel="stylesheet" href="css/style.css?v=1.08">
 </head>
 <body>
 
@@ -74,7 +74,10 @@ AI MAINTENANCE NOTE — QUY TẮC TĂNG PHIÊN BẢN (BẮT BUỘC):
       </div>
     </div>
     <div id="topC">
-      <input id="docname" type="text" value="banner-ten-san-pham" spellcheck="false" aria-label="Tên tập tin">
+      <div class="docbox">
+        <input id="docname" type="text" value="banner-cover" spellcheck="false" aria-label="Tên tập tin">
+        <button type="button" class="ib" id="bResetName" data-tip="Khôi phục tên mặc định (banner-cover)" aria-label="Khôi phục tên mặc định"><svg class="ic"><use href="#i-refresh"/></svg></button>
+      </div>
       <span class="shape" id="shape" title="Tỉ lệ của ảnh sản phẩm đầu tiên" hidden><svg class="ic"><use id="shapeIc" href="#i-land"/></svg><span id="shapeTx"></span></span>
     </div>
     <div id="topR">
@@ -138,12 +141,12 @@ AI MAINTENANCE NOTE — QUY TẮC TĂNG PHIÊN BẢN (BẮT BUỘC):
 <input type="file" id="fileCfg" accept=".json,application/json" hidden>
 <input type="file" id="fileBgLib" accept="image/*" multiple hidden>
 
-<script src="js/font-data.js?v=1.07"></script>
-<script src="js/core.js?v=1.07"></script>
-<script src="js/badges.js?v=1.07"></script>
-<script src="js/canvas.js?v=1.07"></script>
-<script src="js/cloud.js?v=1.07"></script>
-<script src="js/bg-lib.js?v=1.07"></script>
-<script src="js/ui.js?v=1.07"></script>
+<script src="js/font-data.js?v=1.08"></script>
+<script src="js/core.js?v=1.08"></script>
+<script src="js/badges.js?v=1.08"></script>
+<script src="js/canvas.js?v=1.08"></script>
+<script src="js/cloud.js?v=1.08"></script>
+<script src="js/bg-lib.js?v=1.08"></script>
+<script src="js/ui.js?v=1.08"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ function inspSel(){const it=selItem();
         hasCustomZ?h('button',{class:'btn sm danger',title:`Đưa vùng đặt ảnh ${oLbl} về mặc định gốc`,onclick:()=>resetPhotoZone(oCur)},'Về gốc'):null):null,
       h('div',{style:'height:6px'}),h('button',{class:'btn sm ghost full',onclick:()=>{fitCanvas(it);commit();renderAll()}},ico('fit'),it.logo?'Khớp khung canvas':it.isBg?'Khớp khung canvas (đang làm nền)':'Khớp khung canvas (đặt làm nền)'),
       h('div',{style:'height:6px'}),h('button',{class:'btn sm ghost full',onclick:()=>startReplaceImg(it.id)},ico('swap'),it.logo?'Đổi ảnh logo này':it.isBg?'Đổi ảnh nền mới':'Thay ảnh mới (giữ khung)'),
-      it.isBg?h('p',{class:'hint',style:'margin-top:8px'},'Ảnh này đang ở vai trò Ảnh nền (không đếm vào ảnh sản phẩm). Kéo ảnh sản phẩm vào sẽ tự khớp 100% vào vùng đặt ảnh.'):null);
+      it.isBg?h('p',{class:'hint',style:'margin-top:8px'},'Ảnh này đang ở vai trò Ảnh nền (không đếm vào ảnh sản phẩm). Khi đang chọn ảnh nền, nhấn Ctrl+V để dán thay ảnh nền mới ngay.'):null);
     const shadow=sec('Đổ bóng',switchF('Bật đổ bóng',()=>it.sh.on,v=>it.sh.on=v,()=>renderRight()),
       it.sh.on?h('div',{class:'stack',style:'margin-top:10px'},rangeF('Độ mờ',()=>it.sh.blur,v=>it.sh.blur=v,0,30,1,'px'),rangeF('Khoảng lệch',()=>it.sh.off,v=>it.sh.off=v,0,30,1,'px'),rangeF('Độ đậm',()=>it.sh.op,v=>it.sh.op=v,0,100,1,'%')):null);
     return[hd,aligned,shadow]}
@@ -343,7 +343,7 @@ $('#fileProj').addEventListener('change',e=>{const f=e.target.files[0];if(!f)ret
     ensureSafeCfg();delete S.full;delete S.tall;S.loupe=Object.assign(newState().loupe,S.loupe,{on:false});
     sel=null;hist=[];hpos=-1;commit();pruneStore();renderAll();toast('Đã mở dự án.');
   }catch(err){toast('Không đọc được tập tin dự án.')}};fr.readAsText(f);e.target.value=''});
-const fname=()=>($('#docname').value||'banner').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'banner';
+const fname=()=>($('#docname').value||NAME_DEF).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||NAME_DEF;
 function dl(blob,name){const a=h('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 function svgString(includeSafe=true){const c=$('#doc').cloneNode(true);c.setAttribute('width',1000);c.setAttribute('height',1000);c.removeAttribute('id');
   if(includeSafe&&S.safe){const g=document.createElementNS(SVGNS,'g');g.innerHTML=safeMarkup();c.appendChild(g)}
@@ -365,7 +365,12 @@ $('#bCloud').onclick=jumpToCloud;
 $('#legend').onclick=()=>{if(S.safe)select({t:'safe',id:'safe'},true)};
 $('#docname').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 /* tên tập tin tự đặt = "ab-" + tên ảnh vừa tải lên (chỉ khi bạn chưa tự gõ tên; ảnh dán từ clipboard tên "image.png" thì bỏ qua) */
-const NAME_DEF='banner-ten-san-pham';let lastAuto=NAME_DEF;   // tên còn là mặc định hoặc đúng tên do tool tự đặt lần trước thì mới được đổi theo ảnh mới; tên bạn tự gõ thì giữ
+const NAME_DEF='banner-cover';let lastAuto=NAME_DEF;   // tên còn là mặc định hoặc đúng tên do tool tự đặt lần trước thì mới được đổi theo ảnh mới; tên bạn tự gõ thì giữ
+function resetDocName(){
+  $('#docname').value=lastAuto=NAME_DEF;
+  toast(`Đã khôi phục tên mặc định (${NAME_DEF}).`);
+}
+$('#bResetName').onclick=resetDocName;
 function autoName(fn){
   if($('#docname').value!==lastAuto||/^image\.\w+$/i.test(fn))return;
   let base=fn.replace(/\.[^.]+$/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -380,7 +385,15 @@ const cw=$('#canvasWrap');
 ['dragenter','dragover'].forEach(ev=>cw.addEventListener(ev,e=>{const ty=[...(e.dataTransfer?.types||[])];if(ty.includes('Files')||ty.includes('text/x-block')){e.preventDefault();cw.classList.add('dragging')}}));
 ['dragleave','drop'].forEach(ev=>cw.addEventListener(ev,e=>{if(ev==='dragleave'&&cw.contains(e.relatedTarget))return;cw.classList.remove('dragging')}));
 cw.addEventListener('drop',e=>{e.preventDefault();const bl=e.dataTransfer.getData('text/x-block');if(bl){const p=docPt(e);if(p.x>=0&&p.x<=1000&&p.y>=0&&p.y<=1000)insertBlock(bl,p);return}if(e.dataTransfer.files.length)addImageFiles(e.dataTransfer.files)});
-document.addEventListener('paste',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;const fs=[...(e.clipboardData?.files||[])];if(fs.length)addImageFiles(fs)});
+document.addEventListener('paste',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+  const raw=[...(e.clipboardData?.files||[])];
+  if(!raw.length&&e.clipboardData?.items)for(const it of e.clipboardData.items)if(it.kind==='file'){const f=it.getAsFile();if(f)raw.push(f)}
+  const imgs=raw.filter(f=>f&&f.type&&f.type.startsWith('image/'));
+  if(!imgs.length)return;
+  const cur=(sel&&sel.t==='img')?selItem():null;
+  if(cur&&cur.isBg){e.preventDefault();replaceImageFile(imgs[0],cur.id)}
+  else addImageFiles(imgs);
+});
 
 /* ---------- bố cục: thu phóng ---------- */
 function layoutStage(){const sc=$('#scroller'),pad=48,aw=sc.clientWidth-pad,ah=sc.clientHeight-pad,fitS=Math.max(.2,Math.min(aw,ah)/1000);
@@ -404,4 +417,4 @@ loadPrefs();
   await loadBgLib();
   hist=[];hpos=-1;commit();renderAll();layoutStage();updateCloudDots();if(getCloudAuth())cloudCheck(true);
   document.fonts.addEventListener('loadingdone',()=>{renderBadges();renderTexts();updateSel()})})();
-window.__bs={APP_VER,get S(){return S},get bgLocked(){return bgLocked},get bgLib(){return bgLib},get bgSync(){return bgSync},toggleBgLock,nextBgLibItem,bgStats,bgLibCheck,addImageFiles,replaceImageFile,insertBadge,switchBadgeStyle,saveBadgeDef,resetBadgeDef,getBadgeDefs,getPhotoZones,savePhotoZoneFromImg,resetPhotoZone,activeZoneBox,fitItem,fitCanvas,toggleSafe,photoGuideBox,pruneStore,getTplStore,addTemplate,activateTemplate,overwriteTemplate,deleteTemplate,exportSettings,cloudCheck,diffDirection,mergeSettingsData,BADGE_STYLES,raster,svgString,STORE};
+window.__bs={APP_VER,get S(){return S},resetDocName,get bgLocked(){return bgLocked},get bgLib(){return bgLib},get bgSync(){return bgSync},toggleBgLock,nextBgLibItem,bgStats,bgLibCheck,addImageFiles,replaceImageFile,insertBadge,switchBadgeStyle,saveBadgeDef,resetBadgeDef,getBadgeDefs,getPhotoZones,savePhotoZoneFromImg,resetPhotoZone,activeZoneBox,fitItem,fitCanvas,toggleSafe,photoGuideBox,pruneStore,getTplStore,addTemplate,activateTemplate,overwriteTemplate,deleteTemplate,exportSettings,cloudCheck,diffDirection,mergeSettingsData,BADGE_STYLES,raster,svgString,STORE};
